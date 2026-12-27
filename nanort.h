@@ -1344,8 +1344,8 @@ inline void ContributeBinBuffer(BinBuffer<T> *bins,  // [out]
       unsigned int bin_idx = static_cast<unsigned int >(j) * bins->bin_size + idx;
 
       // TODO: assert when out-of-bounds access?.
-      if (bin_idx < bins->bin_size) {
-        Bin<T>& bin = bins->bin[static_cast<unsigned int>(j) * bins->bin_size + idx];
+      if (bin_idx < bins->bin.size()) {
+        Bin<T>& bin = bins->bin[bin_idx];
         bin.count++;
         for (int k = 0; k < 3; ++k) {
           bin.bbox.bmin[k] = std::min(bin.bbox.bmin[k], bmin[k]);
